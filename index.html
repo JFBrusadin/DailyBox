@@ -280,7 +280,7 @@
             <!-- POLÍTICA DE CAMBIO -->
             <div class="mt-6 p-4 bg-teal-50/60 border border-teal-200/70 rounded-2xl text-xs text-teal-950 flex items-center gap-3">
               <svg class="w-4 h-4 text-teal-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-              <span><strong> ¿Querés cambiar algo? </strong> Podés cambiar hasta 3 productos de la lista por artículos de tu caja o por cualquiera de las opciones disponibles abajo.</span>
+              <span><strong>¿Querés cambiar algo?</strong> Podés sacar hasta 3 productos y sumar hasta 5. Cambiar uno por otro es gratis; cada producto de más tiene un costo extra.</span>
             </div>
 
             <!-- OPCIONES DE CAMBIO -->
@@ -1120,7 +1120,7 @@
             </span>
           </summary>
           <p class="mt-4 text-sm text-stone-600 leading-relaxed border-t border-stone-200 pt-3">
-            <strong>Sí.</strong> Entendemos que cada cocina tiene preferencias particulares. En cualquiera de las cajas tenés la posibilidad de reemplazar <strong>hasta 3 productos</strong> de la lista por otros de la misma caja, u otros sugeridos.
+            <strong>Sí.</strong> Entendemos que cada cocina tiene preferencias particulares. En cualquiera de las cajas tenés la posibilidad de reemplazar <strong>hasta 3 productos</strong> de la lista por otros de la misma caja, u otros sugeridos. Además, podés sumar hasta <strong>5 productos</strong>: los que no reemplacen a uno que sacaste tienen un pequeño costo extra según el tamaño de la caja.
           </p>
         </details>
 
@@ -1520,7 +1520,8 @@ const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
     }
 
     // ====== CAMBIOS EN LA CAJA: hasta 3 para sacar y hasta 3 para agregar ======
-    const MAX_CAMBIOS = 3;
+    const MAX_SACAR = 3;
+const MAX_AGREGAR = 5;
     const cambios = { estacion: { sacar: [], agregar: [], duplicar: [] }, premium: { sacar: [], agregar: [], duplicar: [] } };
     const NO_DUPLICABLES = ['palta']; // productos que NO se pueden duplicar
     const PREFIJO_LISTA = { estacion: 'est-', premium: 'gour-' };
@@ -1543,7 +1544,7 @@ const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
       const quitar = arr => { const i = arr.indexOf(nombre); if (i >= 0) arr.splice(i, 1); return i >= 0; };
       if (tipo === 'sacar') {
         if (!quitar(c.sacar)) {
-          if (c.sacar.length >= MAX_CAMBIOS) return avisarCambios(linea, `Podés sacar hasta ${MAX_CAMBIOS} productos.`);
+          if (c.sacar.length >= MAX_SACAR) return avisarCambios(linea, `Podés sacar hasta ${MAX_SACAR} productos.`);
           quitar(c.duplicar);          // no puede estar sacado y duplicado a la vez
           c.sacar.push(nombre);
         }
@@ -1551,8 +1552,8 @@ const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
         if (tipo === 'duplicar' && NO_DUPLICABLES.includes(nombre.toLowerCase()))
           return avisarCambios(linea, `${nombre} no se puede duplicar.`);
         if (!quitar(c[tipo])) {
-          if (c.agregar.length + c.duplicar.length >= MAX_CAMBIOS)
-            return avisarCambios(linea, `Entre productos agregados y duplicados podés elegir hasta ${MAX_CAMBIOS}.`);
+          if (c.agregar.length + c.duplicar.length >= MAX_AGREGAR)
+  return avisarCambios(linea, `Entre productos agregados y duplicados podés elegir hasta ${MAX_AGREGAR}.`);
           c[tipo].push(nombre);
           if (tipo === 'duplicar') quitar(c.sacar);
         }
@@ -1604,8 +1605,8 @@ const extraLinea = extrasN > 0
         `<div class="flex items-start justify-between gap-3">
            <div class="space-y-0.5 min-w-0">
              <p class="font-semibold text-stone-800">👆 Hacé clic para sacar o agregar productos.</p>
-             <p class="text-red-700">➖ Sacás (${c.sacar.length}/${MAX_CAMBIOS}): ${c.sacar.length ? c.sacar.join(', ') : '—'}</p>
-             <p class="text-green-700">➕ Agregás o duplicás (${entran.length}/${MAX_CAMBIOS}): ${entran.length ? entran.join(', ') : '—'}</p>
+             <p class="text-red-700">➖ Sacás (${c.sacar.length}/${MAX_SACAR}): ${c.sacar.length ? c.sacar.join(', ') : '—'}</p>
+             <p class="text-green-700">➕ Agregás o duplicás (${entran.length}/${MAX_AGREGAR}): ${entran.length ? entran.join(', ') : '—'}</p>
            </div>
            ${hay ? `<button type="button" onclick="limpiarCambios('${linea}')" class="shrink-0 underline text-stone-500 hover:text-red-600">Limpiar</button>` : ''}
          </div>
