@@ -829,7 +829,7 @@
         document.getElementById('est-limon').innerText = '2 u';
         document.getElementById('est-banana').innerText = '0,8 kg (~4-5 u.)';
         document.getElementById('est-naranja').innerText = '1 kg (~5-6 u.)';
-        document.getElementById('precio-estacion').innerText = '$23.000';
+        document.getElementById('precio-estacion').innerText = '$21.500';
       } else if (tipo === 'grande') {
         setActiveButton(btnGrande, [btnChica, btnMediana]);
         document.getElementById('est-papa').innerText = '3 kg';
@@ -840,7 +840,7 @@
         document.getElementById('est-limon').innerText = '3 u.';
         document.getElementById('est-banana').innerText = '1,5 kg (~10-12 u.)';
         document.getElementById('est-naranja').innerText = '2 kg (~10-12 u.)';
-        document.getElementById('precio-estacion').innerText = '$39.000';
+        document.getElementById('precio-estacion').innerText = '$36.000';
       }
     actualizarExtra('estacion');
     }
@@ -880,7 +880,7 @@
         document.getElementById('gour-manzana').innerText = '0,5 kg (~3-5 u.)';
         document.getElementById('gour-banana').innerText = '0,6 kg (~3-4 u.)';
         document.getElementById('gour-naranja').innerText = '0,5 kg (~3 u.)';
-        document.getElementById('precio-premium').innerText = '$28.000';
+        document.getElementById('precio-premium').innerText = '$26.000';
       } else if (tipo === 'grande') {
         setActiveButton(btnGrande, [btnChica, btnMediana]);
         document.getElementById('gour-papa').innerText = '2,5 kg';
@@ -895,7 +895,7 @@
         document.getElementById('gour-manzana').innerText = '1 kg (~6-8 u.)';
         document.getElementById('gour-banana').innerText = '1 kg (~6-8 u.)';
         document.getElementById('gour-naranja').innerText = '1 kg (~5-6 u.)';
-        document.getElementById('precio-premium').innerText = '$47.000';
+        document.getElementById('precio-premium').innerText = '$42.000';
       }
     actualizarExtra('premium');
     }
@@ -1289,12 +1289,12 @@
     const CAJAS = {
       estacion: { nombre: 'Caja Estación', tam: {
         chica:   { label: 'Chica (~4,5 kg)',    precio: 15000 },
-        mediana: { label: 'Mediana (~7,5 kg)',  precio: 23000 },
-        grande:  { label: 'Grande (~14 kg)',  precio: 39000 } } },
+        mediana: { label: 'Mediana (~7,5 kg)',  precio: 21500 },
+        grande:  { label: 'Grande (~14 kg)',  precio: 36000 } } },
       premium:  { nombre: 'Caja Premium', tam: {
         chica:   { label: 'Chica (~5 kg)',    precio: 19000 },
-        mediana: { label: 'Mediana (~8 kg)',  precio: 28000 },
-        grande:  { label: 'Grande (~14,5 kg)',  precio: 47000 } } }
+        mediana: { label: 'Mediana (~8 kg)',  precio: 26000 },
+        grande:  { label: 'Grande (~14,5 kg)',  precio: 42000 } } }
     };
     // Precio por cada producto extra (si agregás/duplicás más de los que sacás)
 const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
