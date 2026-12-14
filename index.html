@@ -63,6 +63,24 @@
     .fila-duplicada { background: #ecfdf5 !important; box-shadow: inset 0 0 0 2px #10b981 !important; }
     .fila-duplicada .nombre-fila::after { content: ' ×2 doble'; display: inline-block; font-size: 11px; font-weight: 700; color: #059669; }
     .pill-cambio { cursor: pointer; user-select: none; position: relative; transition: box-shadow .15s, background .15s; }
+    
+/* Opciones de cambio más compactas */
+.pill-cambio {
+  padding: 5px 3px !important;
+  width: calc(20% - 6px) !important;
+  min-height: 48px;
+}
+
+.pill-cambio span:first-child {
+  font-size: 12px !important;
+  margin-bottom: 1px !important;
+}
+
+.pill-cambio span:nth-child(2) {
+  font-size: 8px !important;
+  line-height: 1.1 !important;
+}
+
     .pill-cambio:hover { box-shadow: inset 0 0 0 2px #6ee7b7; }
     .pill-agregada { background: #ecfdf5 !important; box-shadow: inset 0 0 0 2px #10b981 !important; }
     .pill-agregada::after { content: '✓'; position: absolute; top: 1px; right: 5px; font-size: 11px; font-weight: 800; color: #059669; }
@@ -330,11 +348,7 @@
   <div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
     <span class="text-sm sm:text-base mb-0.5">🌽</span>
     <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Choclo</span>
-  </div>
-    <div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
-    <span class="text-sm sm:text-base mb-0.5">🫑</span>
-    <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Pimiento verde</span>
-  </div>
+     </div>
   <div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
     <span class="text-sm sm:text-base mb-0.5">🥬</span>
     <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Repollo</span>
@@ -360,6 +374,42 @@
     <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Cereza</span>
   </div>
   
+<!-- NUEVAS OPCIONES DE CAMBIO -->
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🍑</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Durazno pelón</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🥒</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Zapallito italiano</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🥒</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Zucchini</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🍑</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Ciruela</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🍑</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Damasco</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🥦</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Brócoli</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🍐</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Pera</span>
+</div>
+
 </div>
             <!-- ACLARACIÓN DE CANTIDADES -->
             <p class="mt-3.5 text-[10px] text-stone-500 leading-snug text-center px-2">
@@ -559,6 +609,42 @@
     <span class="text-sm sm:text-base mb-0.5">🍒</span>
     <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Cereza</span>
   </div>
+
+<!-- NUEVAS OPCIONES DE CAMBIO -->
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🍑</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Durazno pelón</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🥒</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Zapallito italiano</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🥒</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Zucchini</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🍑</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Ciruela</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🍑</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Damasco</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🥦</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Brócoli</span>
+</div>
+
+<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
+  <span class="text-sm sm:text-base mb-0.5">🍐</span>
+  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Pera</span>
+</div>
 
   
 </div>
