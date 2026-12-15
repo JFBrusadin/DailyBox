@@ -669,6 +669,112 @@
 
       </div>
 
+<!-- ============ CAJA FRUTAL ============ -->
+<div id="caja-frutal" class="mt-8 bg-white rounded-[2.5rem] p-8 sm:p-10 border border-stone-200/90 shadow-md hover:border-brand-600 transition-all">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+    <!-- Columna izquierda: formato y contenido -->
+    <div>
+      <span class="text-xs font-bold text-accent-citrus uppercase tracking-wider">Línea Frutal</span>
+      <h3 class="text-3xl font-extrabold text-stone-900 mt-1">Caja Frutal</h3>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Frutas de estación seleccionadas, listas para disfrutar toda la semana.</p>
+
+      <span class="text-xs font-bold text-stone-800 uppercase tracking-wider block mt-8 mb-3">Elegí el formato</span>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="selectFrutal('chica')" id="btn-frut-chica" class="py-3 rounded-2xl border-2 transition-all text-center bg-teal-50/50 border-teal-600/70 shadow-sm">
+          <span class="block text-lg font-extrabold text-stone-900">Chica</span>
+        </button>
+        <button type="button" onclick="selectFrutal('grande')" id="btn-frut-grande" class="py-3 rounded-2xl border-2 transition-all text-center bg-white border-stone-200 text-stone-600">
+          <span class="block text-lg font-extrabold text-stone-900">Grande</span>
+        </button>
+      </div>
+
+      <span class="text-xs font-bold text-stone-800 uppercase tracking-wider block mt-8 mb-3.5">Contenido de la caja</span>
+      <div id="frutal-lista" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+
+    <!-- Columna derecha: cambios, precio y botón -->
+    <div class="flex flex-col justify-between">
+      <div>
+        <div class="p-4 bg-teal-50/60 border border-teal-200/70 rounded-2xl text-xs text-teal-950">
+          <strong>¿Querés cambiar algo?</strong> Podés sacar hasta 3 productos y sumar hasta 5. Cambiar uno por otro es gratis; cada producto de más tiene un costo extra.
+        </div>
+        <div data-swap="frutal" class="mt-3 flex flex-wrap justify-center gap-2">
+          <div class="bg-stone-100/80 rounded-xl flex flex-col items-center justify-center">
+            <span class="text-base">🍑</span>
+            <span class="text-[10px] font-medium text-stone-700 text-center">Durazno</span>
+          </div>
+          <div class="bg-stone-100/80 rounded-xl flex flex-col items-center justify-center">
+            <span class="text-base">🍑</span>
+            <span class="text-[10px] font-medium text-stone-700 text-center">Damasco</span>
+          </div>
+          <div class="bg-stone-100/80 rounded-xl flex flex-col items-center justify-center">
+            <span class="text-base">🍓</span>
+            <span class="text-[10px] font-medium text-stone-700 text-center">Frutilla</span>
+          </div>
+        </div>
+        <p data-extra-nota="frutal" class="mt-3 text-[11px] text-teal-800 font-semibold text-center"></p>
+      </div>
+
+      <div>
+        <div class="mt-5 flex items-center justify-between border-t border-stone-200 pt-4">
+          <span class="text-xs font-bold text-stone-800 uppercase tracking-wider">Precio de la caja</span>
+          <span class="text-2xl font-extrabold text-stone-900" id="precio-frutal"></span>
+        </div>
+        <button type="button" onclick="addCaja('frutal', this)" class="btn-add mt-6 w-full py-4 px-6 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold transition-all shadow-md">🛒 Agregar Caja Frutal al carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let frutSel = 'chica';
+
+  // PONÉ ACÁ TUS PRECIOS (sin puntos, ej: 15000)
+  const PRECIOS_FRUTAL = { chica: 14000, grande: 26000 };
+
+  // [emoji, nombre, cantidad chica, cantidad grande]
+  const FRUTAL = [
+    ['🍑', 'Ciruela',       '0,5 kg', '1 kg'],
+    ['🍎', 'Manzana',       '3 u.',   '6 u.'],
+    ['🍑', 'Durazno pelón', '3 u.',   '6 u.'],
+    ['🍊', 'Naranja Jugo',  '3 u.',   '6 u.'],
+    ['🍒', 'Cereza',        '0,5 kg', '1 kg'],
+    ['🍌', 'Banana',        '0,5 kg', '1 kg']
+  ];
+
+  function selectFrutal(tam) {
+    frutSel = tam;
+    const chica = document.getElementById('btn-frut-chica');
+    const grande = document.getElementById('btn-frut-grande');
+    setActiveButton(tam === 'chica' ? chica : grande, [tam === 'chica' ? grande : chica]);
+    FRUTAL.forEach((f, i) => document.getElementById('fru-' + i).textContent = f[tam === 'chica' ? 2 : 3]);
+    document.getElementById('precio-frutal').textContent = fmt(PRECIOS_FRUTAL[tam]);
+    actualizarExtra('frutal');
+  }
+
+  // Se ejecuta cuando ya cargó el carrito
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('frutal-lista').innerHTML = FRUTAL.map((f, i) => `
+      <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
+        <span class="flex items-center gap-2 font-medium text-stone-800"><span>${f[0]}</span> ${f[1]}</span>
+        <span class="font-medium text-teal-800 shrink-0" id="fru-${i}">${f[2]}</span>
+      </div>`).join('');
+
+    CAJAS.frutal = { nombre: 'Caja Frutal', tam: {
+      chica:  { label: 'Chica',  precio: PRECIOS_FRUTAL.chica },
+      grande: { label: 'Grande', precio: PRECIOS_FRUTAL.grande } } };
+    cambios.frutal = { sacar: [], agregar: [], duplicar: [] };
+    PREFIJO_LISTA.frutal = 'fru-';
+    avisoCambios.frutal = '';
+    pickerDuplicar.frutal = false;
+
+    initCambios('frutal');
+    selectFrutal('chica');
+  });
+</script>
+<!-- ============ FIN CAJA FRUTAL ============ -->
+      
 <!-- SECCIÓN DE ADICIONALES -->
 <div class="flex flex-col gap-10 mt-10">
 
@@ -1362,7 +1468,7 @@
       </div>
        <p class="text-xs text-stone-600 bg-white border border-stone-200 rounded-xl px-3 py-2.5 leading-snug">📝 <strong>Aclaraciones:</strong> barrio, día de entrega (martes/viernes) y cualquier otro detalle lo coordinamos por WhatsApp una vez enviado el pedido.</p>
       <div id="cart-totales" class="space-y-1"></div>
-      <p id="cart-aviso" class="hidden text-xs text-amber-700 font-semibold">Para enviar el pedido tenés que agregar al menos una caja (Estación o Premium).</p>
+      <p id="cart-aviso" class="hidden text-xs text-amber-700 font-semibold">Para enviar el pedido tenés que agregar al menos una caja (Estación, Premium o Frutal).</p>
       <button type="button" id="btn-enviar" onclick="enviarPedido()"
         class="w-full inline-flex justify-center items-center gap-2 py-4 px-6 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-green-600">
         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.936 3.096.936h.005c3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.765-5.768-5.765m0 12.569h-.004c-1.077 0-2.133-.29-3.052-.835l-.219-.13-2.27.595.606-2.213-.143-.227c-.6-.955-.916-2.062-.915-3.2 0-3.327 2.707-6.034 6.035-6.034 1.612 0 3.128.629 4.267 1.769 1.14 1.14 1.768 2.656 1.768 4.269 0 3.328-2.707 6.035-6.035 6.035"/></svg>
@@ -1411,11 +1517,11 @@ const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
     function saveCart() { try { localStorage.setItem('dailybox_cart', JSON.stringify(cart)); } catch (e) {} }
 
     function cartTieneCaja() {
-      return cart.some(i => i.id.startsWith('estacion-') || i.id.startsWith('premium-'));
-    }
+  return cart.some(i => /^(estacion|premium|frutal)-/.test(i.id));
+}
 
     function addCaja(linea, btn) {
-  const tam = linea === 'estacion' ? estSel : premSel;
+  const tam = { estacion: estSel, premium: premSel, frutal: frutSel }[linea];
   const t = CAJAS[linea].tam[tam];
   const sacar = [...cambios[linea].sacar].sort();
   const agregar = [...cambios[linea].agregar].sort();
@@ -1685,7 +1791,7 @@ const MAX_AGREGAR = 5;
                return `<button type="button" data-n="${n}" onclick="toggleCambio('${linea}', 'duplicar', this.dataset.n)" class="px-2.5 py-1.5 rounded-full border text-[11px] font-semibold ${on ? 'bg-green-500 border-green-600 text-white' : 'bg-white border-stone-300 text-stone-700 hover:border-green-400'}">${on ? '✓ ' : ''}${n}</button>`;
              }).join('')}</div>
            </div>` : '';
-      const tamActual = linea === 'estacion' ? estSel : premSel;
+      const tamActual = { estacion: estSel, premium: premSel, frutal: frutSel }[linea];
 const extrasN = Math.max(0, entran.length - c.sacar.length);
 const extraLinea = extrasN > 0
   ? `<p class="text-amber-700 font-semibold">💲 Extra: ${extrasN} × ${fmt(EXTRA_POR_PRODUCTO[tamActual])} = +${fmt(extrasN * EXTRA_POR_PRODUCTO[tamActual])}</p>` : '';
@@ -1738,7 +1844,7 @@ const extraLinea = extrasN > 0
       pintarCambios(linea);
     }
     function actualizarExtra(linea) {
-  const tam = linea === 'estacion' ? estSel : premSel;
+  const tam = { estacion: estSel, premium: premSel, frutal: frutSel }[linea];
   const nota = document.querySelector(`[data-extra-nota="${linea}"]`);
   if (nota) nota.textContent = `➕ Si querés más productos de los que sacás, cada producto extra suma ${fmt(EXTRA_POR_PRODUCTO[tam])} (caja ${tam}).`;
   pintarCambios(linea);
