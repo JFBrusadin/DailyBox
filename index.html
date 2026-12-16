@@ -906,13 +906,7 @@
     </div>
   </div>
 </div>
-<div id="seccion-frutas-extra" class="scroll-mt-32 mt-10">
-  <div class="text-center mb-6">
-    <h4 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">Sumá frutas grandes</h4>
-    <p class="text-sm sm:text-base text-stone-600 mt-1 font-medium">Extras para acompañar tu caja</p>
-  </div>
-  <div id="lista-frutas-extra" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
-</div>
+
 <script>
   // ====== CONFIGURACIÓN (editá acá precios y número) ======
   const WA_NUMERO = '5492612745891';
@@ -980,27 +974,7 @@
       addToCart({ id: 'mix-' + card.dataset.mix + '-' + tamano, nombre: `${mix.nombre} ${tamano}g`, precio: mix[tamano] }, e.currentTarget));
     render();
   });
-// ---- Frutas extra ----
-const FRUTAS_EXTRA = {
-  sandia: { emoji: '🍉', nombre: 'Media sandía', precio: 4000 },
-  melon:  { emoji: '🍈', nombre: 'Melón chico',  precio: 2500 },
-  anana:  { emoji: '🍍', nombre: 'Ananá',        precio: 4000 }
-};
 
-document.getElementById('lista-frutas-extra').innerHTML = Object.entries(FRUTAS_EXTRA).map(([key, f]) => `
-  <div class="bg-white rounded-[2rem] p-5 border-2 border-green-200/80 shadow-md text-center">
-    <span class="block text-5xl">${f.emoji}</span>
-    <h5 class="text-lg font-extrabold text-stone-900 mt-3">${f.nombre}</h5>
-    <p class="text-xl font-extrabold text-stone-900 mt-1">${fmt(f.precio)}</p>
-    <button type="button" data-fruta="${key}" class="btn-fruta btn-add mt-4 w-full py-3.5 px-6 rounded-xl bg-green-800 hover:bg-green-900 text-white font-semibold text-sm transition-all">🛒 Agregar al carrito</button>
-  </div>`).join('');
-
-document.querySelectorAll('.btn-fruta').forEach(btn =>
-  btn.addEventListener('click', () => {
-    const key = btn.dataset.fruta;
-    const f = FRUTAS_EXTRA[key];
-    addToCart({ id: 'fruta-' + key, nombre: f.nombre, precio: f.precio }, btn);
-  }));
 
 </script>
   
@@ -1574,17 +1548,27 @@ const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
   const extras = Math.max(0, entran - sacar.length);
   const extraTotal = extras * EXTRA_POR_PRODUCTO[tam];
 
+  // Frutas grandes con costo extra
+  const frutas = [...extrasFruta[linea]].sort();
+  const totalFrutas = frutas.reduce((s, k) => s + FRUTAS_EXTRA[k].precio, 0);
+  const textoFrutas = frutas.length
+    ? ' + Extra: ' + frutas.map(k => `${FRUTAS_EXTRA[k].nombre} (+${fmt(FRUTAS_EXTRA[k].precio)})`).join(', ')
+    : '';
+
   const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_');
-  const firma = (sacar.length || agregar.length || duplicar.length)
-    ? '--s_' + sacar.map(slug).join('_') + '--a_' + agregar.map(slug).join('_') + '--d_' + duplicar.map(slug).join('_') : '';
+  const firma = (sacar.length || agregar.length || duplicar.length || frutas.length)
+    ? '--s_' + sacar.map(slug).join('_') + '--a_' + agregar.map(slug).join('_') + '--d_' + duplicar.map(slug).join('_') + '--f_' + frutas.join('_') : '';
 
   addToCart({
     id: linea + '-' + tam + firma,
-    nombre: CAJAS[linea].nombre + ' ' + t.label,
-    precio: t.precio + extraTotal,
+    nombre: CAJAS[linea].nombre + ' ' + t.label + textoFrutas,
+    precio: t.precio + extraTotal + totalFrutas,
     sacar, agregar, duplicar, extras, extraTotal
   }, btn);
+
   limpiarCambios(linea);
+  extrasFruta[linea] = [];
+  pintarFrutasExtra(linea);
 }
 
     function addToCart(item, btn) {
@@ -1900,6 +1884,47 @@ const extraLinea = extrasN > 0
     renderCart();
 
     renderCart();
+
+    // ====== FRUTAS GRANDES CON COSTO EXTRA (dentro de cada caja) ======
+const FRUTAS_EXTRA = {
+  sandia: { emoji: '🍉', nombre: 'Media sandía', precio: 4000 },
+  melon:  { emoji: '🍈', nombre: 'Melón chico',  precio: 2500 },
+  anana:  { emoji: '🍍', nombre: 'Ananá',        precio: 4000 }
+};
+const extrasFruta = { estacion: [], premium: [], frutal: [] };
+
+function pintarFrutasExtra(linea) {
+  document.querySelectorAll(`[data-fruta-linea="${linea}"]`).forEach(b => {
+    const activo = extrasFruta[linea].includes(b.dataset.fruta);
+    b.classList.toggle('pill-agregada', activo);
+    b.setAttribute('aria-pressed', activo);
+  });
+}
+
+['estacion', 'premium', 'frutal'].forEach(linea => {
+  const bloque = document.createElement('div');
+  bloque.className = 'mt-4 pt-3 border-t border-dashed border-amber-300';
+  bloque.innerHTML = `
+    <p class="text-xs font-bold text-amber-700 uppercase tracking-wider text-center mb-2">Sumá con costo extra</p>
+    <div class="grid grid-cols-3 gap-2">
+      ${Object.entries(FRUTAS_EXTRA).map(([key, f]) => `
+        <button type="button" data-fruta-linea="${linea}" data-fruta="${key}" aria-pressed="false"
+          class="relative bg-amber-50 border border-amber-200 rounded-xl px-1 py-2 flex flex-col items-center">
+          <span class="text-lg">${f.emoji}</span>
+          <span class="text-[11px] font-medium text-stone-700 leading-tight">${f.nombre}</span>
+          <span class="text-xs font-extrabold text-amber-700">+${fmt(f.precio)}</span>
+        </button>`).join('')}
+    </div>`;
+  document.querySelector(`[data-swap="${linea}"]`).insertAdjacentElement('afterend', bloque);
+
+  bloque.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const lista = extrasFruta[linea];
+    const i = lista.indexOf(b.dataset.fruta);
+    if (i >= 0) lista.splice(i, 1); else lista.push(b.dataset.fruta);
+    pintarFrutasExtra(linea);
+  }));
+});
+    
   </script>
 
 </body>
