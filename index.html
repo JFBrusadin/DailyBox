@@ -84,6 +84,9 @@
     .pill-cambio:hover { box-shadow: inset 0 0 0 2px #6ee7b7; }
     .pill-agregada { background: #ecfdf5 !important; box-shadow: inset 0 0 0 2px #10b981 !important; }
     .pill-agregada::after { content: '✓'; position: absolute; top: 1px; right: 5px; font-size: 11px; font-weight: 800; color: #059669; }
+  
+  #btn-est-chica, #btn-gour-chica { scroll-margin-top: 300px; }
+#caja-frutal { scroll-margin-top: 130px; }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-800 antialiased font-sans selection:bg-brand-100 selection:text-brand-900">
@@ -137,7 +140,41 @@
     </div>
   </header>
 
+<!-- RESUMEN DE PRODUCTOS -->
+<section class="bg-white border-b border-stone-200 py-5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="text-center text-lg sm:text-2xl font-extrabold text-stone-900 mb-4">
+      Cajas de frutas y verduras a domicilio en Mendoza 🥕🍎
+    </h2>
 
+    <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center">
+      <a href="#btn-est-chica" class="rounded-2xl border-2 border-brand-200 bg-brand-50 p-2.5 sm:p-4 hover:border-brand-600 transition-all">
+        <span class="block text-2xl sm:text-3xl">🥬</span>
+        <span class="block text-sm sm:text-lg font-extrabold text-stone-900">Caja Estación</span>
+        <span class="block text-[11px] sm:text-sm text-stone-600">Chica · Mediana · Grande</span>
+        <span class="block text-xs sm:text-sm font-bold text-brand-700 mt-1">Desde $15.000</span>
+      </a>
+      <a href="#btn-gour-chica" class="rounded-2xl border-2 border-brand-200 bg-brand-50 p-2.5 sm:p-4 hover:border-brand-600 transition-all">
+        <span class="block text-2xl sm:text-3xl">🥑</span>
+        <span class="block text-sm sm:text-lg font-extrabold text-stone-900">Caja Premium</span>
+        <span class="block text-[11px] sm:text-sm text-stone-600">Chica · Mediana · Grande</span>
+        <span class="block text-xs sm:text-sm font-bold text-brand-700 mt-1">Desde $19.000</span>
+      </a>
+      <a href="#caja-frutal" class="rounded-2xl border-2 border-brand-200 bg-brand-50 p-2.5 sm:p-4 hover:border-brand-600 transition-all">
+        <span class="block text-2xl sm:text-3xl">🍓</span>
+        <span class="block text-sm sm:text-lg font-extrabold text-stone-900">Caja Frutal</span>
+        <span class="block text-[11px] sm:text-sm text-stone-600">Estándar · Familiar</span>
+        <span class="block text-xs sm:text-sm font-bold text-brand-700 mt-1">Desde $16.000</span>
+      </a>
+    </div>
+
+    <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-stone-800">
+      <span>Y sumá a tu caja:</span>
+      <a href="#seccion-huevos" class="rounded-full border-2 border-amber-300 bg-amber-50 px-4 py-1.5 hover:bg-amber-100">🥚 Huevos</a>
+      <a href="#seccion-frutos-secos" class="rounded-full border-2 border-green-300 bg-green-50 px-4 py-1.5 hover:bg-green-100">🥜 Frutos secos</a>
+    </div>
+  </div>
+</section>
   
   <!-- SECCIÓN 1: HERO (Nueva imagen HD de huerta orgánica luminosa) -->
   <section id="propuesta" class="relative pt-16 pb-20 md:pt-28 md:pb-36 bg-fixed bg-cover bg-center bg-emerald-950" style="background-image: url('https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=2000&q=90');">
