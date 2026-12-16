@@ -137,6 +137,8 @@
     </div>
   </header>
 
+
+  
   <!-- SECCIÓN 1: HERO (Nueva imagen HD de huerta orgánica luminosa) -->
   <section id="propuesta" class="relative pt-16 pb-20 md:pt-28 md:pb-36 bg-fixed bg-cover bg-center bg-emerald-950" style="background-image: url('https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=2000&q=90');">
     <!-- Overlay sutil con tinte verde bosque para armonizar con el paisaje -->
@@ -743,52 +745,42 @@
 
 <script>
   let frutSel = 'chica';
-
-  // PONÉ ACÁ TUS PRECIOS (sin puntos, ej: 15000)
   const PRECIOS_FRUTAL = { chica: 16000, grande: 26000 };
-
-  // [emoji, nombre, cantidad chica, cantidad grande]
-  // [emoji, nombre, cantidad chica, cantidad grande]
-const FRUTAL = [
-  ['🍑', 'Ciruela',       '0,5 kg',  '1 kg'],
-  ['🍎', 'Manzana',       '3 u.',    '5 u.'],
-  ['🍑', 'Durazno pelón', '3 u.',    '5 u.'],
-  ['🍊', 'Naranja Jugo',  '3 u.',    null],
-  ['🍈', 'Melón chico',   null,      '1 u.'],
-  ['🍒', 'Cereza',        '0,5 kg',  '1 kg'],
-  ['🍌', 'Banana',        '0,75 kg', '1,5 kg']
-];
+  const FRUTAL = [
+    ['🍑', 'Ciruela',       '0,5 kg',  '1 kg'],
+    ['🍎', 'Manzana',       '3 u.',    '5 u.'],
+    ['🍑', 'Durazno pelón', '3 u.',    '5 u.'],
+    ['🍊', 'Naranja Jugo',  '3 u.',    null],
+    ['🍈', 'Melón chico',   null,      '1 u.'],
+    ['🍒', 'Cereza',        '0,5 kg',  '1 kg'],
+    ['🍌', 'Banana',        '0,75 kg', '1,5 kg']
+  ];
 
   function selectFrutal(tam) {
     frutSel = tam;
     const chica = document.getElementById('btn-frut-chica');
     const grande = document.getElementById('btn-frut-grande');
     setActiveButton(tam === 'chica' ? chica : grande, [tam === 'chica' ? grande : chica]);
-   FRUTAL.forEach((f, i) => {
-  const cant = f[tam === 'chica' ? 2 : 3];
-  document.getElementById('fru-' + i).textContent = cant || '';
-  mostrarFila('fru-' + i, 'frutal', cant !== null);
-});
+    FRUTAL.forEach((f, i) => {
+      const cant = f[tam === 'chica' ? 2 : 3];
+      const span = document.getElementById('fru-' + i);
+      if (span) span.textContent = cant || '';
+      mostrarFila('fru-' + i, 'frutal', cant !== null);
+    });
+    document.getElementById('precio-frutal').textContent = fmt(PRECIOS_FRUTAL[tam]);
+    actualizarExtra('frutal');
+    pintarCambios('frutal');
+  }
 
-  // Se ejecuta cuando ya cargó el carrito
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('frutal-lista').innerHTML = FRUTAL.map((f, i) => `
-      <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
-        <span class="flex items-center gap-2 font-medium text-stone-800"><span>${f[0]}</span> ${f[1]}</span>
-        <span class="font-medium text-teal-800 shrink-0" id="fru-${i}">${f[2]}</span>
-      </div>`).join('');
+  // El contenido se crea antes de inicializar los selectores de cambios.
+  document.getElementById('frutal-lista').innerHTML = FRUTAL.map((f, i) => `
+    <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
+      <span class="flex items-center gap-2 font-medium text-stone-800"><span>${f[0]}</span> ${f[1]}</span>
+      <span class="font-medium text-teal-800 shrink-0" id="fru-${i}">${f[2] || ''}</span>
+    </div>`).join('');
 
-    CAJAS.frutal = { nombre: 'Caja Frutal', tam: {
-      chica:  { label: 'Estándar ', precio: PRECIOS_FRUTAL.chica },
-grande: { label: 'Familiar ', precio: PRECIOS_FRUTAL.grande } } };
-    cambios.frutal = { sacar: [], agregar: [], duplicar: [] };
-    PREFIJO_LISTA.frutal = 'fru-';
-    avisoCambios.frutal = '';
-    pickerDuplicar.frutal = false;
-
-    initCambios('frutal');
-    selectFrutal('chica');
-  });
+  // La inicialización de cambios se realiza en el script principal,
+  // después de que estén declaradas las funciones compartidas.
 </script>
 <!-- ============ FIN CAJA FRUTAL ============ -->
       
@@ -1475,6 +1467,10 @@ function selectPremium(tipo) {
         mediana: { label: 'Mediana (~8 kg)',  precio: 26000 },
         grande:  { label: 'Grande (~14,5 kg)',  precio: 39000 } } }
     };
+    CAJAS.frutal = { nombre: 'Caja Frutal', tam: {
+      chica: { label: 'Estándar', precio: 16000 },
+      grande: { label: 'Familiar', precio: 26000 }
+    }};
     // Precio por cada producto extra (si agregás/duplicás más de los que sacás)
 const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
     // ====== CUPONES (editá acá: código en MAYÚSCULAS) ======
@@ -1711,11 +1707,15 @@ const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
     // ====== CAMBIOS EN LA CAJA: hasta 3 para sacar y hasta 3 para agregar ======
     const MAX_SACAR = 3;
 const MAX_AGREGAR = 5;
-    const cambios = { estacion: { sacar: [], agregar: [], duplicar: [] }, premium: { sacar: [], agregar: [], duplicar: [] } };
+    const cambios = {
+      estacion: { sacar: [], agregar: [], duplicar: [] },
+      premium: { sacar: [], agregar: [], duplicar: [] },
+      frutal: { sacar: [], agregar: [], duplicar: [] }
+    };
     const NO_DUPLICABLES = ['palta']; // productos que NO se pueden duplicar
-    const PREFIJO_LISTA = { estacion: 'est-', premium: 'gour-' };
-    const avisoCambios = { estacion: '', premium: '' };
-    const pickerDuplicar = { estacion: false, premium: false }; // selector de "duplicar un producto" abierto
+    const PREFIJO_LISTA = { estacion: 'est-', premium: 'gour-', frutal: 'fru-' };
+    const avisoCambios = { estacion: '', premium: '', frutal: '' };
+    const pickerDuplicar = { estacion: false, premium: false, frutal: false }; // selector de "duplicar un producto" abierto
 
     function togglePickerDuplicar(linea) {
       pickerDuplicar[linea] = !pickerDuplicar[linea];
@@ -1801,6 +1801,7 @@ const extraLinea = extrasN > 0
          </div>
          <button type="button" onclick="togglePickerDuplicar('${linea}')" class="mt-2.5 w-full py-2 rounded-xl border-2 border-green-600/60 bg-green-50 text-green-800 font-bold hover:bg-green-100 transition-colors">✚ Duplicar un producto de la caja ${abierto ? '▴' : '▾'}</button>` +
         picker +
+        extraLinea +
         (avisoCambios[linea] ? `<p class="mt-1.5 font-bold text-amber-700">⚠️ ${avisoCambios[linea]}</p>` : '');
     }
 
@@ -1815,9 +1816,11 @@ const extraLinea = extrasN > 0
       document.querySelectorAll(`[id^="${PREFIJO_LISTA[linea]}"]`).forEach(span => {
         const fila = span.parentElement;
         const etiqueta = fila.firstElementChild;
-        const clon = etiqueta.cloneNode(true);
-        clon.querySelectorAll('span').forEach(s => s.remove());
-        const nombre = clon.textContent.trim();
+        // Tomar el nombre sin depender de cuántos spans tenga el emoji.
+        const cantidad = span.textContent.trim();
+        const textoFila = fila.textContent.replace(cantidad, '').trim();
+        const nombre = textoFila.replace(/^[^\p{L}\p{N}]*/u, '').trim();
+        if (!nombre) return;
         etiqueta.classList.add('nombre-fila');
         fila.classList.add('fila-cambio');
         fila.dataset.cambioLinea = linea; fila.dataset.cambioTipo = 'sacar'; fila.dataset.cambioNombre = nombre;
@@ -1825,8 +1828,11 @@ const extraLinea = extrasN > 0
       });
       // Opciones de cambio (para agregar)
       const cont = document.querySelector(`[data-swap="${linea}"]`);
+      if (!cont) return;
       Array.from(cont.children).forEach(pill => {
-        const nombre = pill.querySelectorAll('span')[1].textContent.trim();
+        const spans = pill.querySelectorAll('span');
+        const nombre = (spans.length ? spans[spans.length - 1].textContent : pill.textContent).trim();
+        if (!nombre) return;
         pill.classList.add('pill-cambio');
         pill.dataset.cambioLinea = linea; pill.dataset.cambioTipo = 'agregar'; pill.dataset.cambioNombre = nombre;
         hacerClickeable(pill, () => toggleCambio(linea, 'agregar', nombre));
@@ -1846,8 +1852,11 @@ if (nota) nota.textContent = `➕ Si querés más productos de los que sacás, c
 }
     initCambios('estacion');
     initCambios('premium');
+    initCambios('frutal');
     actualizarExtra('estacion');
     actualizarExtra('premium');
+    actualizarExtra('frutal');
+    selectFrutal('chica');
 
     renderCart();
 
