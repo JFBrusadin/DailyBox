@@ -229,7 +229,7 @@
               <div class="grid grid-cols-3 gap-2 sm:gap-3.5">
                 <button type="button" onclick="selectEstacion('chica')" id="btn-est-chica" class="py-3 px-2 sm:px-4 rounded-2xl border-2 transition-all text-center bg-teal-50/50 border-teal-600/70 text-stone-900 shadow-sm">
                   <span class="block text-sm sm:text-base font-semibold text-stone-700">Chica</span>
-                  <span class="block text-lg sm:text-xl font-extrabold text-stone-900 leading-tight my-0.5">~4,5 kg</span>
+                  <span class="block text-lg sm:text-xl font-extrabold text-stone-900 leading-tight my-0.5">~5 kg</span>
                   <span class="block text-[10px] sm:text-[11px] text-stone-500 font-medium">1 a 2 pers.</span>
                 </button>
                 <button type="button" onclick="selectEstacion('mediana')" id="btn-est-mediana" class="py-3 px-2 sm:px-4 rounded-2xl border-2 transition-all text-center bg-white border-stone-200 text-stone-600 hover:border-stone-300">
@@ -257,37 +257,41 @@
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🧅</span> Cebolla</span>
-                  <span class="font-medium text-teal-800 shrink-0" id="est-cebolla"> 0,75 kg </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="est-cebolla"> 0,5 kg </span>
                 </div>
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🥕</span> Zanahoria</span>
-                  <span class="font-medium text-teal-800 shrink-0" id="est-zanahoria"> 0,75 kg </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="est-zanahoria"> 0,5 kg </span>
                 </div>
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🍅</span> Tomate Perita</span>
                   <span class="font-medium text-teal-800 shrink-0" id="est-tomate"> 0,5 kg </span>
                 </div>
+                <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
+  <span class="flex items-center gap-2 font-medium text-stone-800"><span>🥒</span> Zapallito italiano</span>
+  <span class="font-medium text-teal-800 shrink-0" id="est-zapallito">0,5 kg</span>
+</div>
 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🥬</span> Lechuga Repollada</span>
                   <span class="font-medium text-teal-800 shrink-0" id="est-lechuga"> 1 planta </span>
                 </div>
                 
-                <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
+                <div class="hidden flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🍋</span> Limón</span>
                   <span class="font-medium text-teal-800 shrink-0" id="est-limon"> 1 u. </span>
                 </div>
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🍌</span> Banana </span>
-                  <span class="font-medium text-teal-800 shrink-0" id="est-banana"> 0,5 kg (~3 u.) </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="est-banana"> 0,75 kg (~4-5 u.) </span>
                 </div>
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🍊</span> Naranja Jugo</span>
-                  <span class="font-medium text-teal-800 shrink-0" id="est-naranja"> 0,5 kg (~3 u.) </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="est-naranja"> 3 u. </span>
                 </div>
                 
                 <div class="sm:col-span-2 flex items-center justify-center bg-stone-50 border border-dashed border-stone-200 px-3.5 py-2.5 rounded-2xl text-[11px] text-stone-400 font-medium">
@@ -386,11 +390,6 @@
 
 <div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
   <span class="text-sm sm:text-base mb-0.5">🥒</span>
-  <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Zapallito italiano</span>
-</div>
-
-<div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
-  <span class="text-sm sm:text-base mb-0.5">🥒</span>
   <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Zucchini</span>
 </div>
 
@@ -461,7 +460,7 @@
               <div class="grid grid-cols-3 gap-2 sm:gap-3.5">
                 <button type="button" onclick="selectPremium('chica')" id="btn-gour-chica" class="py-3 px-2 sm:px-4 rounded-2xl border-2 transition-all text-center bg-teal-50/50 border-teal-600/70 text-stone-900 shadow-sm">
                   <span class="block text-sm sm:text-base font-semibold text-stone-700">Chica</span>
-                  <span class="block text-lg sm:text-xl font-extrabold text-stone-900 leading-tight my-0.5">~5 kg</span>
+                  <span class="block text-lg sm:text-xl font-extrabold text-stone-900 leading-tight my-0.5">~5,5 kg</span>
                   <span class="block text-[10px] sm:text-[11px] text-stone-500 font-medium">1 a 2 pers.</span>
                 </button>
                 <button type="button" onclick="selectPremium('mediana')" id="btn-gour-mediana" class="py-3 px-2 sm:px-4 rounded-2xl border-2 transition-all text-center bg-white border-stone-200 text-stone-600 hover:border-stone-300">
@@ -509,7 +508,7 @@
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span> 🌶️ </span> Pimiento Rojo</span>
-                  <span class="font-medium text-teal-800 shrink-0" id="gour-pimiento"> 0.3 kg (~2 u.) </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="gour-pimiento"> 1 u. </span>
                 </div>
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
@@ -519,7 +518,7 @@
 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🥑</span> Palta </span>
-                  <span class="font-medium text-teal-800 shrink-0" id="gour-palta"> 0,4 kg (~2-3 u.) </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="gour-palta"> 0,4 kg (~3 u.) </span>
                 </div>
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
@@ -529,17 +528,17 @@
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🍎</span> Manzana</span>
-                  <span class="font-medium text-teal-800 shrink-0" id="gour-manzana"> 0,3 kg (~2 u.) </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="gour-manzana"> 3 u </span>
                 </div>
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🍌</span> Banana </span>
-                  <span class="font-medium text-teal-800 shrink-0" id="gour-banana"> 0,4 kg (~2-3 u.) </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="gour-banana"> 0,6 kg (~3-4 u.) </span>
                 </div>
 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🍊</span> Naranja Jugo</span>
-                  <span class="font-medium text-teal-800 shrink-0" id="gour-naranja"> 0,3 kg (~2 u.) </span>
+                  <span class="font-medium text-teal-800 shrink-0" id="gour-naranja"> 3 u. </span>
                 </div>
                 
                 <div class="sm:col-span-2 flex items-center justify-center bg-stone-50 border border-dashed border-stone-200 px-3.5 py-2.5 rounded-2xl text-[11px] text-stone-400 font-medium">
@@ -686,10 +685,10 @@
       <span class="text-xs font-bold text-stone-800 uppercase tracking-wider block mt-8 mb-3">Elegí el formato</span>
       <div class="grid grid-cols-2 gap-3">
         <button type="button" onclick="selectFrutal('chica')" id="btn-frut-chica" class="py-3 rounded-2xl border-2 transition-all text-center bg-teal-50/50 border-teal-600/70 shadow-sm">
-          <span class="block text-lg font-extrabold text-stone-900">Chica</span>
+          <span class="block text-lg font-extrabold text-stone-900">Estandar</span>
         </button>
         <button type="button" onclick="selectFrutal('grande')" id="btn-frut-grande" class="py-3 rounded-2xl border-2 transition-all text-center bg-white border-stone-200 text-stone-600">
-          <span class="block text-lg font-extrabold text-stone-900">Grande</span>
+          <span class="block text-lg font-extrabold text-stone-900">Familiar</span>
         </button>
       </div>
 
@@ -746,27 +745,30 @@
   let frutSel = 'chica';
 
   // PONÉ ACÁ TUS PRECIOS (sin puntos, ej: 15000)
-  const PRECIOS_FRUTAL = { chica: 14000, grande: 26000 };
+  const PRECIOS_FRUTAL = { chica: 16000, grande: 26000 };
 
   // [emoji, nombre, cantidad chica, cantidad grande]
-  const FRUTAL = [
-    [' 🫐 ', 'Ciruela',       '0,5 kg', '1 kg'],
-    ['🍎', 'Manzana',       '3 u.',   '6 u.'],
-    ['🍑', 'Durazno pelón', '3 u.',   '6 u.'],
-    ['🍊', 'Naranja Jugo',  '3 u.',   '6 u.'],
-    ['🍒', 'Cereza',        '0,5 kg', '1 kg'],
-    ['🍌', 'Banana',        '0,5 kg', '1 kg']
-  ];
+  // [emoji, nombre, cantidad chica, cantidad grande]
+const FRUTAL = [
+  ['🍑', 'Ciruela',       '0,5 kg',  '1 kg'],
+  ['🍎', 'Manzana',       '3 u.',    '5 u.'],
+  ['🍑', 'Durazno pelón', '3 u.',    '5 u.'],
+  ['🍊', 'Naranja Jugo',  '3 u.',    null],
+  ['🍈', 'Melón chico',   null,      '1 u.'],
+  ['🍒', 'Cereza',        '0,5 kg',  '1 kg'],
+  ['🍌', 'Banana',        '0,75 kg', '1,5 kg']
+];
 
   function selectFrutal(tam) {
     frutSel = tam;
     const chica = document.getElementById('btn-frut-chica');
     const grande = document.getElementById('btn-frut-grande');
     setActiveButton(tam === 'chica' ? chica : grande, [tam === 'chica' ? grande : chica]);
-    FRUTAL.forEach((f, i) => document.getElementById('fru-' + i).textContent = f[tam === 'chica' ? 2 : 3]);
-    document.getElementById('precio-frutal').textContent = fmt(PRECIOS_FRUTAL[tam]);
-    actualizarExtra('frutal');
-  }
+   FRUTAL.forEach((f, i) => {
+  const cant = f[tam === 'chica' ? 2 : 3];
+  document.getElementById('fru-' + i).textContent = cant || '';
+  mostrarFila('fru-' + i, 'frutal', cant !== null);
+});
 
   // Se ejecuta cuando ya cargó el carrito
   document.addEventListener('DOMContentLoaded', () => {
@@ -777,8 +779,8 @@
       </div>`).join('');
 
     CAJAS.frutal = { nombre: 'Caja Frutal', tam: {
-      chica:  { label: 'Chica',  precio: PRECIOS_FRUTAL.chica },
-      grande: { label: 'Grande', precio: PRECIOS_FRUTAL.grande } } };
+      chica:  { label: 'Estándar ', precio: PRECIOS_FRUTAL.chica },
+grande: { label: 'Familiar ', precio: PRECIOS_FRUTAL.grande } } };
     cambios.frutal = { sacar: [], agregar: [], duplicar: [] };
     PREFIJO_LISTA.frutal = 'fru-';
     avisoCambios.frutal = '';
@@ -1013,103 +1015,69 @@
       });
     }
 
-    function selectEstacion(tipo) {
-      estSel = tipo;
-      const btnChica = document.getElementById('btn-est-chica');
-      const btnMediana = document.getElementById('btn-est-mediana');
-      const btnGrande = document.getElementById('btn-est-grande');
+function mostrarFila(id, linea, visible) {
+  const fila = document.getElementById(id).parentElement;
+  fila.classList.toggle('hidden', !visible);
+  const nombre = fila.dataset.cambioNombre;
+  if (!visible && nombre) {
+    cambios[linea].sacar = cambios[linea].sacar.filter(n => n !== nombre);
+    cambios[linea].duplicar = cambios[linea].duplicar.filter(n => n !== nombre);
+  }
+}
 
-      if (tipo === 'chica') {
-        setActiveButton(btnChica, [btnMediana, btnGrande]);
-        document.getElementById('est-papa').innerText = '1 kg';
-        document.getElementById('est-cebolla').innerText = '0,75 kg';
-        document.getElementById('est-zanahoria').innerText = '0,75 kg';
-        document.getElementById('est-tomate').innerText = '0,5 kg';
-        document.getElementById('est-lechuga').innerText = '1 planta';
-        document.getElementById('est-limon').innerText = '1 u.';
-        document.getElementById('est-banana').innerText = '0,5 kg (~3 u.)';
-        document.getElementById('est-naranja').innerText = '0,5 kg (~3 u.)';
-        document.getElementById('precio-estacion').innerText = '$15.000';
-      } else if (tipo === 'mediana') {
-        setActiveButton(btnMediana, [btnChica, btnGrande]);
-        document.getElementById('est-papa').innerText = '1,5 kg';
-        document.getElementById('est-cebolla').innerText = '1 kg';
-        document.getElementById('est-zanahoria').innerText = '1 kg';
-        document.getElementById('est-tomate').innerText = '1 kg';
-        document.getElementById('est-lechuga').innerText = '1 pl. grande';
-        document.getElementById('est-limon').innerText = '2 u';
-        document.getElementById('est-banana').innerText = '0,8 kg (~4-5 u.)';
-        document.getElementById('est-naranja').innerText = '1 kg (~5-6 u.)';
-        document.getElementById('precio-estacion').innerText = '$21.500';
-      } else if (tipo === 'grande') {
-        setActiveButton(btnGrande, [btnChica, btnMediana]);
-        document.getElementById('est-papa').innerText = '3 kg';
-        document.getElementById('est-cebolla').innerText = '2 kg';
-        document.getElementById('est-zanahoria').innerText = '2 kg';
-        document.getElementById('est-tomate').innerText = '2 kg';
-        document.getElementById('est-lechuga').innerText = '2 pl. grande';
-        document.getElementById('est-limon').innerText = '3 u.';
-        document.getElementById('est-banana').innerText = '1,5 kg (~10-12 u.)';
-        document.getElementById('est-naranja').innerText = '2 kg (~10-12 u.)';
-        document.getElementById('precio-estacion').innerText = '$36.000';
-      }
-    actualizarExtra('estacion');
-    }
+const TAMANOS = ['chica', 'mediana', 'grande'];
 
-    function selectPremium(tipo) {
-      premSel = tipo;
-      const btnChica = document.getElementById('btn-gour-chica');
-      const btnMediana = document.getElementById('btn-gour-mediana');
-      const btnGrande = document.getElementById('btn-gour-grande');
+// [chica, mediana, grande]  (null = no viene en ese tamaño)
+const CONT_ESTACION = {
+  papa:      ['1 kg', '1,2 kg', '2,5 kg'],
+  cebolla:   ['0,5 kg', '1 kg', '2 kg'],
+  zanahoria: ['0,5 kg', '1 kg', '2 kg'],
+  lechuga:   ['1 u. chica', '1 u. grande', '2 u. grandes'],
+  zapallito: ['0,5 kg', '1 kg', '1,5 kg'],
+  naranja:   ['3 u.', '5 u.', '10 u.'],
+  tomate:    ['0,5 kg', '1 kg', '1,5 kg'],
+  banana:    ['0,75 kg', '0,8 kg', '1,5 kg'],
+  limon:     [null, null, '2 u.']
+};
 
-      if (tipo === 'chica') {
-        setActiveButton(btnChica, [btnMediana, btnGrande]);
-        document.getElementById('gour-papa').innerText = '1 kg';
-        document.getElementById('gour-cebolla').innerText = '0,5 kg';
-        document.getElementById('gour-zanahoria').innerText = '0,5 kg';
-        document.getElementById('gour-tomate').innerText = '0,5 kg';
-        document.getElementById('gour-lechuga').innerText = '1 planta';
-        document.getElementById('gour-pimiento').innerText = '0.3 kg (~2 u.)';
-        document.getElementById('gour-verdeo').innerText = '1 atado';
-        document.getElementById('gour-palta').innerText = '0,4 kg (~2-3 u.)';
-        document.getElementById('gour-limon').innerText = '1 u.';
-        document.getElementById('gour-manzana').innerText = '0,3 kg (~2 u.)';
-        document.getElementById('gour-banana').innerText = '0,4 kg (~2-3 u.)';
-        document.getElementById('gour-naranja').innerText = '0,3 kg (~2 u.)';
-        document.getElementById('precio-premium').innerText = '$19.000';
-      } else if (tipo === 'mediana') {
-        setActiveButton(btnMediana, [btnChica, btnGrande]);
-        document.getElementById('gour-papa').innerText = '1,2 kg';
-        document.getElementById('gour-cebolla').innerText = '1 kg';
-        document.getElementById('gour-zanahoria').innerText = '1 kg';
-        document.getElementById('gour-tomate').innerText = '1 kg';
-        document.getElementById('gour-lechuga').innerText = '1 pl. grande';
-        document.getElementById('gour-pimiento').innerText = '3 u.';
-        document.getElementById('gour-verdeo').innerText = '1 atado';
-        document.getElementById('gour-palta').innerText = '0,6 kg (~4-5 u.)';
-        document.getElementById('gour-limon').innerText = '2 u.';
-        document.getElementById('gour-manzana').innerText = '0,5 kg (~3-5 u.)';
-        document.getElementById('gour-banana').innerText = '0,6 kg (~3-4 u.)';
-        document.getElementById('gour-naranja').innerText = '0,5 kg (~3 u.)';
-        document.getElementById('precio-premium').innerText = '$26.000';
-      } else if (tipo === 'grande') {
-        setActiveButton(btnGrande, [btnChica, btnMediana]);
-        document.getElementById('gour-papa').innerText = '2,5 kg';
-        document.getElementById('gour-cebolla').innerText = '2 kg';
-        document.getElementById('gour-zanahoria').innerText = '2 kg';
-        document.getElementById('gour-tomate').innerText = '2 kg';
-        document.getElementById('gour-lechuga').innerText = '2 pl. grande';
-        document.getElementById('gour-pimiento').innerText = '4 u.';
-        document.getElementById('gour-verdeo').innerText = '3 atados';
-        document.getElementById('gour-palta').innerText = '0,8 kg (~6-8 u.)';
-        document.getElementById('gour-limon').innerText = '3 u.';
-        document.getElementById('gour-manzana').innerText = '1 kg (~6-8 u.)';
-        document.getElementById('gour-banana').innerText = '1 kg (~6-8 u.)';
-        document.getElementById('gour-naranja').innerText = '1 kg (~5-6 u.)';
-        document.getElementById('precio-premium').innerText = '$42.000';
-      }
-    actualizarExtra('premium');
-    }
+const CONT_PREMIUM = {
+  papa:      ['1 kg', '1,2 kg', '2 kg'],
+  cebolla:   ['0,5 kg', '1 kg', '1,5 kg'],
+  zanahoria: ['0,5 kg', '1 kg', '1,5 kg'],
+  lechuga:   ['1 u.', '1 u.', '3 u.'],
+  limon:     ['1 u.', '1 u.', '2 u.'],
+  pimiento:  ['1 u.', '2 u.', '4 u.'],
+  manzana:   ['3 u.', '4 u.', '8 u.'],
+  palta:     ['0,4 kg', '0,6 kg', '0,8 kg'],
+  tomate:    ['0,5 kg', '1 kg', '1,5 kg'],
+  banana:    ['0,6 kg', '0,75 kg', '1,25 kg'],
+  verdeo:    ['1 u.', '1 u.', '3 u.'],
+  naranja:   ['3 u.', '4 u.', '8 u.']
+};
+
+function aplicarContenido(linea, prefijo, prefijoBtn, contenido, tipo) {
+  const idx = TAMANOS.indexOf(tipo);
+  const botones = TAMANOS.map(t => document.getElementById(prefijoBtn + t));
+  setActiveButton(botones[idx], botones.filter((_, i) => i !== idx));
+  Object.entries(contenido).forEach(([prod, cant]) => {
+    document.getElementById(prefijo + prod).textContent = cant[idx] || '';
+    mostrarFila(prefijo + prod, linea, cant[idx] !== null);
+  });
+  document.getElementById('precio-' + linea).textContent = fmt(CAJAS[linea].tam[tipo].precio);
+  actualizarExtra(linea);
+}
+
+function selectEstacion(tipo) {
+  estSel = tipo;
+  aplicarContenido('estacion', 'est-', 'btn-est-', CONT_ESTACION, tipo);
+}
+
+function selectPremium(tipo) {
+  premSel = tipo;
+  aplicarContenido('premium', 'gour-', 'btn-gour-', CONT_PREMIUM, tipo);
+}
+
+    
   </script>
   
   <!-- PILARES DE VALOR -->
@@ -1499,13 +1467,13 @@
     // ====== CARRITO (precios de cajas: editalos acá) ======
     const CAJAS = {
       estacion: { nombre: 'Caja Estación', tam: {
-        chica:   { label: 'Chica (~4,5 kg)',    precio: 15000 },
+        chica:   { label: 'Chica (~5 kg)',    precio: 15000 },
         mediana: { label: 'Mediana (~7,5 kg)',  precio: 21500 },
-        grande:  { label: 'Grande (~14 kg)',  precio: 36000 } } },
+        grande:  { label: 'Grande (~14 kg)',  precio: 34000 } } },
       premium:  { nombre: 'Caja Premium', tam: {
-        chica:   { label: 'Chica (~5 kg)',    precio: 19000 },
+        chica:   { label: 'Chica (~5,5 kg)',    precio: 19000 },
         mediana: { label: 'Mediana (~8 kg)',  precio: 26000 },
-        grande:  { label: 'Grande (~14,5 kg)',  precio: 42000 } } }
+        grande:  { label: 'Grande (~14,5 kg)',  precio: 39000 } } }
     };
     // Precio por cada producto extra (si agregás/duplicás más de los que sacás)
 const EXTRA_POR_PRODUCTO = { chica: 2000, mediana: 3000, grande: 4000 };
@@ -1809,7 +1777,7 @@ const MAX_AGREGAR = 5;
       const entran = c.agregar.concat(c.duplicar.map(n => n + ' (×2)'));
       const abierto = pickerDuplicar[linea];
       const nombres = [...document.querySelectorAll(`[data-cambio-linea="${linea}"][data-cambio-tipo="sacar"]`)]
-        .map(el => el.dataset.cambioNombre).filter(n => !NO_DUPLICABLES.includes(n.toLowerCase()));
+        .filter(el => !el.classList.contains('hidden')).map(el => el.dataset.cambioNombre).filter(n => !NO_DUPLICABLES.includes(n.toLowerCase()));
       const picker = abierto
         ? `<div class="mt-2 p-2.5 bg-white border border-green-200 rounded-xl">
              <p class="font-semibold text-stone-700 mb-2">Elegí el producto que querés que te venga duplicado:</p>
@@ -1873,8 +1841,8 @@ const extraLinea = extrasN > 0
     function actualizarExtra(linea) {
   const tam = { estacion: estSel, premium: premSel, frutal: frutSel }[linea];
   const nota = document.querySelector(`[data-extra-nota="${linea}"]`);
-  if (nota) nota.textContent = `➕ Si querés más productos de los que sacás, cada producto extra suma ${fmt(EXTRA_POR_PRODUCTO[tam])} (caja ${tam}).`;
-  pintarCambios(linea);
+  const nombreTam = linea === 'frutal' ? (tam === 'chica' ? 'estándar' : 'familiar') : tam;
+if (nota) nota.textContent = `➕ Si querés más productos de los que sacás, cada producto extra suma ${fmt(EXTRA_POR_PRODUCTO[tam])} (caja ${nombreTam}).`;
 }
     initCambios('estacion');
     initCambios('premium');
