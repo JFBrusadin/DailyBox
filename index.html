@@ -99,6 +99,12 @@
       font-weight: 800;
       letter-spacing: .02em;
     }
+    .producto-nuevo-destacado::before {
+      font-size: 9px;
+      padding: 2px 5px;
+      top: 2px;
+      right: 4px;
+    }
     .badge-nuevo {
       position: absolute;
       top: 3px;
@@ -335,7 +341,7 @@
                   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🍅</span> Tomate Perita</span>
                   <span class="font-medium text-teal-800 shrink-0" id="est-tomate"> 0,5 kg </span>
                 </div>
-                <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base producto-nuevo">
+                <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base producto-nuevo producto-nuevo-destacado">
   <span class="flex items-center gap-2 font-medium text-stone-800"><span>🥒</span> Zapallito italiano</span>
   <span class="font-medium text-teal-800 shrink-0" id="est-zapallito">0,5 kg</span>
 </div>
@@ -345,8 +351,8 @@
                   <span class="font-medium text-teal-800 shrink-0" id="est-lechuga"> 1 planta </span>
                 </div>
                 
-                <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base"><span class="flex items-center gap-2 font-medium text-stone-800"><span>🍋</span> Limón</span>
-                  <span class="font-medium text-teal-800 shrink-0" id="est-limon"> 1 u. </span>
+                <div class="hidden flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base"><span class="flex items-center gap-2 font-medium text-stone-800"><span>🍋</span> Limón</span>
+                  <span class="font-medium text-teal-800 shrink-0" id="est-limon"> 2 u. </span>
                 </div>
                 
                 <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
@@ -377,10 +383,6 @@
   <div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
     <span class="text-sm sm:text-base mb-0.5">🍎</span>
     <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Manzana</span>
-  </div>
-  <div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
-    <span class="text-sm sm:text-base mb-0.5">🍋</span>
-    <span class="text-[9px] sm:text-[10px] font-medium text-stone-700 leading-tight text-center">Limón</span>
   </div>
   <div class="w-[calc(25%-0.5rem)] sm:w-20 bg-stone-100/80 px-1 py-2 rounded-xl flex flex-col items-center justify-center hover:bg-stone-200 transition-colors">
     <span class="text-sm sm:text-base mb-0.5">🫑</span>
@@ -831,7 +833,7 @@
     FRUTAL.forEach((f, i) => {
       const cant = f[tam === 'chica' ? 2 : 3];
       const span = document.getElementById('fru-' + i);
-      if (span) span.textContent = cant || '';
+      if (span) span.textContent = f[1] === 'Banana' ? mostrarCantidadBanana(cant) : (cant || '');
       mostrarFila('fru-' + i, 'frutal', cant !== null);
     });
     document.getElementById('precio-frutal').textContent = fmt(PRECIOS_FRUTAL[tam]);
@@ -843,7 +845,7 @@
   document.getElementById('frutal-lista').innerHTML = FRUTAL.map((f, i) => `
     <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
       <span class="flex items-center gap-2 font-medium text-stone-800"><span>${f[0]}</span> ${f[1]}</span>
-      <span class="font-medium text-teal-800 shrink-0" id="fru-${i}">${f[2] || ''}</span>
+      <span class="font-medium text-teal-800 shrink-0" id="fru-${i}">${f[1] === 'Banana' ? mostrarCantidadBanana(f[2]) : (f[2] || '')}</span>
     </div>`).join('');
 
   // La inicialización de cambios se realiza en el script principal,
@@ -1084,6 +1086,15 @@ function mostrarFila(id, linea, visible) {
   }
 }
 
+function mostrarCantidadBanana(cantidad) {
+  if (!cantidad) return '';
+  const kg = Number(String(cantidad).replace(',', '.').match(/[0-9]+(?:\.[0-9]+)?/)?.[0]);
+  if (!Number.isFinite(kg)) return cantidad;
+  const minimo = Math.ceil((kg * 1000) / 200);
+  const maximo = Math.floor((kg * 1000) / 130);
+  return `${cantidad} (~${minimo}-${maximo} u.)`;
+}
+
 const TAMANOS = ['chica', 'mediana', 'grande'];
 
 // [chica, mediana, grande]  (null = no viene en ese tamaño)
@@ -1119,7 +1130,7 @@ function aplicarContenido(linea, prefijo, prefijoBtn, contenido, tipo) {
   const botones = TAMANOS.map(t => document.getElementById(prefijoBtn + t));
   setActiveButton(botones[idx], botones.filter((_, i) => i !== idx));
   Object.entries(contenido).forEach(([prod, cant]) => {
-    document.getElementById(prefijo + prod).textContent = cant[idx] || '';
+    document.getElementById(prefijo + prod).textContent = prod === 'banana' ? mostrarCantidadBanana(cant[idx]) : (cant[idx] || '');
     mostrarFila(prefijo + prod, linea, cant[idx] !== null);
   });
   document.getElementById('precio-' + linea).textContent = fmt(CAJAS[linea].tam[tipo].precio);
