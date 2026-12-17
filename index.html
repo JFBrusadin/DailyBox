@@ -845,7 +845,7 @@
   document.getElementById('frutal-lista').innerHTML = FRUTAL.map((f, i) => `
     <div class="flex items-center justify-between bg-stone-100/90 px-3.5 py-2.5 rounded-2xl text-sm sm:text-base">
       <span class="flex items-center gap-2 font-medium text-stone-800"><span>${f[0]}</span> ${f[1]}</span>
-      <span class="font-medium text-teal-800 shrink-0" id="fru-${i}">${f[1] === 'Banana' ? mostrarCantidadBanana(f[2]) : (f[2] || '')}</span>
+      <span class="font-medium text-teal-800 shrink-0" id="fru-${i}">${f[2] || ''}</span>
     </div>`).join('');
 
   // La inicialización de cambios se realiza en el script principal,
